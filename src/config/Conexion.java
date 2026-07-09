@@ -1,20 +1,15 @@
 package config;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
-
 public class Conexion {
     private static final String DRIVER = "com.mysql.cj.jdbc.Driver"; 
     private static final String URL = "jdbc:mysql://localhost:3306/db_incidencias_empresariales?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
     private static final String USER = "root";
     private static final String PASSWORD = ""; 
-    
-    private static Connection cn = null;
-
+        private static Connection cn = null;
     private Conexion() {}
-
     public static Connection getConexion() {
         try {
             if (cn == null || cn.isClosed()) {
@@ -33,7 +28,6 @@ public class Conexion {
         }
         return cn;
     }
-
     public static void cerrarConexion() {
         try {
             if (cn != null && !cn.isClosed()) {
