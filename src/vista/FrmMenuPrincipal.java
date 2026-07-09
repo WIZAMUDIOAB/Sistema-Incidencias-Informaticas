@@ -68,6 +68,39 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         menuEmpleados.setText("Empleados");
         menuEmpleados.addActionListener(this::menuEmpleadosActionPerformed);
         jMenu1.add(menuEmpleados);
+        menuEmpleados = new javax.swing.JMenuItem();
+        menuIncidencias = new javax.swing.JMenuItem();
+        jMenu2 = new javax.swing.JMenu();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        desktopPane.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        getContentPane().add(desktopPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 180));
+
+        jPanel1.setBackground(new java.awt.Color(102, 153, 255));
+        jPanel1.setLayout(new java.awt.BorderLayout());
+
+        lblUsuarioLogueado.setText("Usuario Activo");
+        jPanel1.add(lblUsuarioLogueado, java.awt.BorderLayout.PAGE_START);
+
+        lblFechaHora.setText("Fecha y Hora");
+        jPanel1.add(lblFechaHora, java.awt.BorderLayout.LINE_START);
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 510, 790, 100));
+
+        jMenu1.setText("Mantenimiento");
+
+        menuAreas.setText("Areas");
+        menuAreas.addActionListener(this::menuAreasActionPerformed);
+        jMenu1.add(menuAreas);
+
+        menuEmpleados.setText("Empleados");
+        menuEmpleados.addActionListener(this::menuEmpleadosActionPerformed);
+        jMenu1.add(menuEmpleados);
+
+        menuIncidencias.setText("Incidencias");
+        jMenu1.add(menuIncidencias);
 
         jMenuBar1.add(jMenu1);
 
