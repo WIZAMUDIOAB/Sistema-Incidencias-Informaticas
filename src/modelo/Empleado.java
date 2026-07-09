@@ -1,22 +1,16 @@
 package modelo;
 
 public class Empleado {
-
     private int idEmpleado;
     private String dni;
     private String nombres;
     private String apellidos;
+    private String correo;     // Nuevo campo obligatorio
+    private String telefono;   // Nuevo campo
     private int idArea;
+    private String activo;
 
     public Empleado() {
-    }
-
-    public Empleado(int idEmpleado, String dni, String nombres, String apellidos, int idArea) {
-        this.idEmpleado = idEmpleado;
-        this.dni = dni;
-        this.nombres = nombres;
-        this.apellidos = apellidos;
-        this.idArea = idArea;
     }
 
     public int getIdEmpleado() {
@@ -51,6 +45,22 @@ public class Empleado {
         this.apellidos = apellidos;
     }
 
+    public String getCorreo() {
+        return correo;
+    }
+
+    public void setCorreo(String correo) {
+        this.correo = correo;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
     public int getIdArea() {
         return idArea;
     }
@@ -59,4 +69,11 @@ public class Empleado {
         this.idArea = idArea;
     }
 
+    public String getActivo() {
+        return activo;
+    }
+
+    public void setActivo(String activo) {
+        this.activo = activo;
+    }
 }

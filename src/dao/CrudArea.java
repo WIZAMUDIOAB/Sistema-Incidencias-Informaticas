@@ -4,8 +4,8 @@ import java.util.List;
 import modelo.Area;
 
 public interface CrudArea {
-    boolean registrar(Area area);
-    boolean actualizar(Area area);
-    List<Area> listar ();
-
+    public boolean registrar(Area area);
+    public boolean actualizar(Area area);
+    public boolean eliminar(int id);
+    public List<Area> listar();
 }

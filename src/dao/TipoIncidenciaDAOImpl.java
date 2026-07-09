@@ -1,4 +1,5 @@
 package dao;
+
 import config.Conexion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,14 +8,16 @@ import java.util.ArrayList;
 import java.util.List;
 import modelo.TipoIncidencia;
 
-public class TipoIncidenciaDAOImpl implements TipoIncidenciaDAO  {
-     private Connection con;
+public class TipoIncidenciaDAOImpl implements TipoIncidenciaDAO {
+
+    private Connection con;
     private PreparedStatement ps;
     private ResultSet rs;
 
     @Override
     public boolean insertar(TipoIncidencia tipo) {
-        String sql = "INSERT INTO tipos_incidencia (nombre_tipo, descripcion, estado) VALUES (?, ?, 'A')";
+        // Corregido: tipo_incidencia y columna 'activo' en lugar de estado
+        String sql = "INSERT INTO tipo_incidencia (nombre, descripcion, activo) VALUES (?, ?, 1)";
         try {
             con = Conexion.getConexion();
             ps = con.prepareStatement(sql);
@@ -29,7 +32,8 @@ public class TipoIncidenciaDAOImpl implements TipoIncidenciaDAO  {
 
     @Override
     public boolean modificar(TipoIncidencia tipo) {
-        String sql = "UPDATE tipos_incidencia SET nombre_tipo = ?, descripcion = ? WHERE id_tipo = ?";
+        // Corregido: tipo_incidencia
+        String sql = "UPDATE tipo_incidencia SET nombre = ?, descripcion = ? WHERE id_tipo = ?";
         try {
             con = Conexion.getConexion();
             ps = con.prepareStatement(sql);
@@ -45,8 +49,8 @@ public class TipoIncidenciaDAOImpl implements TipoIncidenciaDAO  {
 
     @Override
     public boolean eliminar(int id) {
-        // Eliminación lógica cambiando el estado a 'I' (Inactivo)
-        String sql = "UPDATE tipos_incidencia SET estado = 'I' WHERE id_tipo = ?";
+        // Corregido: tipo_incidencia y eliminación lógica cambiando 'activo' a 0
+        String sql = "UPDATE tipo_incidencia SET activo = 0 WHERE id_tipo = ?";
         try {
             con = Conexion.getConexion();
             ps = con.prepareStatement(sql);
@@ -61,7 +65,8 @@ public class TipoIncidenciaDAOImpl implements TipoIncidenciaDAO  {
     @Override
     public List<TipoIncidencia> listar() {
         List<TipoIncidencia> lista = new ArrayList<>();
-        String sql = "SELECT * FROM tipos_incidencia WHERE estado = 'A'";
+        // Corregido: tipo_incidencia y estado activo = 1
+        String sql = "SELECT * FROM tipo_incidencia WHERE activo = 1";
         try {
             con = Conexion.getConexion();
             ps = con.prepareStatement(sql);
@@ -69,9 +74,9 @@ public class TipoIncidenciaDAOImpl implements TipoIncidenciaDAO  {
             while (rs.next()) {
                 TipoIncidencia tipo = new TipoIncidencia();
                 tipo.setIdTipo(rs.getInt("id_tipo"));
-                tipo.setNombreTipo(rs.getString("nombre_tipo"));
+                tipo.setNombreTipo(rs.getString("nombre")); // Según tu script la columna se llama 'nombre'
                 tipo.setDescripcion(rs.getString("descripcion"));
-                tipo.setEstado(rs.getString("estado"));
+                tipo.setEstado(String.valueOf(rs.getInt("activo"))); // Convierte el tinyint a string para tu modelo
                 lista.add(tipo);
             }
         } catch (Exception e) {

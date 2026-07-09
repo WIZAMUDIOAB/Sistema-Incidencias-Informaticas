@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 import modelo.Usuario;
 import procesos.Mensajes;
 import vista.Login;
+import vista.FrmMenuPrincipal; // Importamos la vista del menú
 
 public class ControlLogin implements ActionListener {
     
@@ -67,7 +68,18 @@ public class ControlLogin implements ActionListener {
                 vistaLogin.dispose(); // Cierra la ventana del login
                 
                 System.out.println("[SISTEMA]: Login Exitoso. Redirigiendo a Menú Principal...");
-                // Aquí se instanciará el Menú Principal en el siguiente commit
+                
+                // --- AQUÍ ESTÁ LA CONEXIÓN EXACTA AL MENÚ ---
+                // 1. Creamos la ventana del menú
+                FrmMenuPrincipal menu = new FrmMenuPrincipal();
+                
+                // 2. Le conectamos su controlador pasándole el nombre del usuario real de la BD
+                ControladorMenuPrincipal controlMenu = new ControladorMenuPrincipal(menu, validado.getUsername());
+                
+                // 3. Mostramos el menú
+                menu.setVisible(true);
+                // ---------------------------------------------
+                
             } else {
                 Mensajes.AlertaError("Credenciales incorrectas o usuario inactivo.");
             }

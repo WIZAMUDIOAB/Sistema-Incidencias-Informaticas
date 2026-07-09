@@ -4,106 +4,79 @@ import config.Conexion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import modelo.Area;
 
 public class CrudAreaImp implements CrudArea {
 
+    private Connection con;
+    private PreparedStatement ps;
+    private ResultSet rs;
+
     @Override
     public boolean registrar(Area area) {
-
-        Connection cn = Conexion.getConexion();
-
-        String sql = "INSERT INTO areas(nombre_area) VALUES(?)";
-
+        // Corregido: Usamos 'nombre' que es como está en tu script SQL
+        String sql = "INSERT INTO areas (nombre, activo) VALUES (?, 1)";
         try {
-
-            PreparedStatement ps = cn.prepareStatement(sql);
-
+            con = Conexion.getConexion();
+            ps = con.prepareStatement(sql);
             ps.setString(1, area.getNombreArea());
-
-            ps.executeUpdate();
-
-            ps.close();
-
-            return true;
-
-        } catch (SQLException e) {
-
-            System.out.println("Error Registrar Área: " + e.getMessage());
-
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            System.out.println("Error al registrar área: " + e.getMessage());
+            return false;
         }
-
-        return false;
     }
 
     @Override
     public boolean actualizar(Area area) {
-
-        Connection cn = Conexion.getConexion();
-
-        String sql = "UPDATE areas SET nombre_area=? WHERE id_area=?";
-
+        // Corregido: Usamos 'nombre' para la actualización
+        String sql = "UPDATE areas SET nombre = ? WHERE id_area = ?";
         try {
-
-            PreparedStatement ps = cn.prepareStatement(sql);
-
+            con = Conexion.getConexion();
+            ps = con.prepareStatement(sql);
             ps.setString(1, area.getNombreArea());
             ps.setInt(2, area.getIdArea());
-
-            ps.executeUpdate();
-
-            ps.close();
-
-            return true;
-
-        } catch (SQLException e) {
-
-            System.out.println("Error Actualizar Área: " + e.getMessage());
-
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            System.out.println("Error al actualizar área: " + e.getMessage());
+            return false;
         }
+    }
 
-        return false;
+    @Override
+    public boolean eliminar(int id) {
+        String sql = "UPDATE areas SET activo = 0 WHERE id_area = ?";
+        try {
+            con = Conexion.getConexion();
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            System.out.println("Error al eliminar área: " + e.getMessage());
+            return false;
+        }
     }
 
     @Override
     public List<Area> listar() {
-
         List<Area> lista = new ArrayList<>();
-
-        Connection cn = Conexion.getConexion();
-
-        String sql = "SELECT * FROM areas";
-
+        String sql = "SELECT * FROM areas WHERE activo = 1";
         try {
-
-            PreparedStatement ps = cn.prepareStatement(sql);
-
-            ResultSet rs = ps.executeQuery();
-
+            con = Conexion.getConexion();
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
             while (rs.next()) {
-
                 Area area = new Area();
-
                 area.setIdArea(rs.getInt("id_area"));
-                area.setNombreArea(rs.getString("nombre_area"));
-
+                // Corregido: Extraemos la columna 'nombre' de la fila de la BD
+                area.setNombreArea(rs.getString("nombre"));
                 lista.add(area);
-
             }
-
-            rs.close();
-            ps.close();
-
-        } catch (SQLException e) {
-
-            System.out.println("Error Listar Área: " + e.getMessage());
-
+        } catch (Exception e) {
+            System.out.println("Error al listar áreas: " + e.getMessage());
         }
-
         return lista;
     }
-
 }

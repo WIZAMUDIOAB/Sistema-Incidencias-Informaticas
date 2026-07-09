@@ -6,11 +6,9 @@ package vista;
 
 /**
  *
- * @author felipe
+ * @author HP
  */
 public class FrmMenuPrincipal extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenuPrincipal.class.getName());
 
     /**
      * Creates new form FrmMenuPrincipal
@@ -29,96 +27,79 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     private void initComponents() {
 
         desktopPane = new javax.swing.JDesktopPane();
-        jPanel1 = new javax.swing.JPanel();
         lblUsuarioLogueado = new javax.swing.JLabel();
         lblFechaHora = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
+        menuIncidencias = new javax.swing.JMenuItem();
+        menuEmpleados = new javax.swing.JMenuItem();
         menuAreas = new javax.swing.JMenuItem();
-        menuIncidencias = new javax.swing.JMenuItem();
-        menuEmpleados = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        desktopPane.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(desktopPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 180));
+        lblUsuarioLogueado.setText("USUARIO");
 
-        jPanel1.setBackground(new java.awt.Color(102, 153, 255));
-        jPanel1.setLayout(new java.awt.BorderLayout());
+        lblFechaHora.setText("FECHA Y HORA");
 
-        lblUsuarioLogueado.setText("Usuario Activo");
-        jPanel1.add(lblUsuarioLogueado, java.awt.BorderLayout.PAGE_START);
+        desktopPane.setLayer(lblUsuarioLogueado, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        desktopPane.setLayer(lblFechaHora, javax.swing.JLayeredPane.DEFAULT_LAYER);
 
-        lblFechaHora.setText("Fecha y Hora");
-        jPanel1.add(lblFechaHora, java.awt.BorderLayout.LINE_START);
+        javax.swing.GroupLayout desktopPaneLayout = new javax.swing.GroupLayout(desktopPane);
+        desktopPane.setLayout(desktopPaneLayout);
+        desktopPaneLayout.setHorizontalGroup(
+            desktopPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(desktopPaneLayout.createSequentialGroup()
+                .addGroup(desktopPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(lblFechaHora, javax.swing.GroupLayout.DEFAULT_SIZE, 174, Short.MAX_VALUE)
+                    .addComponent(lblUsuarioLogueado, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(0, 766, Short.MAX_VALUE))
+        );
+        desktopPaneLayout.setVerticalGroup(
+            desktopPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, desktopPaneLayout.createSequentialGroup()
+                .addContainerGap(460, Short.MAX_VALUE)
+                .addComponent(lblUsuarioLogueado, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16))
+        );
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 510, 790, 100));
+        jMenuBar1.setBackground(new java.awt.Color(102, 204, 255));
 
         jMenu1.setText("Mantenimiento");
-
-        menuAreas.setText("Areas");
-        menuAreas.addActionListener(this::menuAreasActionPerformed);
-        jMenu1.add(menuAreas);
 
         menuIncidencias.setText("Incidencias");
         jMenu1.add(menuIncidencias);
 
         menuEmpleados.setText("Empleados");
-        menuEmpleados.addActionListener(this::menuEmpleadosActionPerformed);
         jMenu1.add(menuEmpleados);
-        menuEmpleados = new javax.swing.JMenuItem();
-        menuIncidencias = new javax.swing.JMenuItem();
-        jMenu2 = new javax.swing.JMenu();
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        desktopPane.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(desktopPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 180));
-
-        jPanel1.setBackground(new java.awt.Color(102, 153, 255));
-        jPanel1.setLayout(new java.awt.BorderLayout());
-
-        lblUsuarioLogueado.setText("Usuario Activo");
-        jPanel1.add(lblUsuarioLogueado, java.awt.BorderLayout.PAGE_START);
-
-        lblFechaHora.setText("Fecha y Hora");
-        jPanel1.add(lblFechaHora, java.awt.BorderLayout.LINE_START);
-
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 510, 790, 100));
-
-        jMenu1.setText("Mantenimiento");
 
         menuAreas.setText("Areas");
-        menuAreas.addActionListener(this::menuAreasActionPerformed);
         jMenu1.add(menuAreas);
-
-        menuEmpleados.setText("Empleados");
-        menuEmpleados.addActionListener(this::menuEmpleadosActionPerformed);
-        jMenu1.add(menuEmpleados);
-
-        menuIncidencias.setText("Incidencias");
-        jMenu1.add(menuIncidencias);
 
         jMenuBar1.add(jMenu1);
-
-        jMenu2.setText("Ayuda");
         jMenuBar1.add(jMenu2);
 
         setJMenuBar(jMenuBar1);
 
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(desktopPane)
+                .addContainerGap())
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(desktopPane)
+                .addContainerGap())
+        );
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void menuAreasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuAreasActionPerformed
-   javax.swing.JOptionPane.showMessageDialog(this, "Módulo Áreas en construcción");
-    }//GEN-LAST:event_menuAreasActionPerformed
-
-    private void menuEmpleadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuEmpleadosActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_menuEmpleadosActionPerformed
 
     /**
      * @param args the command line arguments
@@ -136,21 +117,30 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
                     break;
                 }
             }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(FrmMenuPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(FrmMenuPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(FrmMenuPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(FrmMenuPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrmMenuPrincipal().setVisible(true));
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new FrmMenuPrincipal().setVisible(true);
+            }
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JDesktopPane desktopPane;
-    private javax.swing.JMenu jMenu1;
+    public javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
-    public javax.swing.JPanel jPanel1;
     public javax.swing.JLabel lblFechaHora;
     public javax.swing.JLabel lblUsuarioLogueado;
     public javax.swing.JMenuItem menuAreas;
