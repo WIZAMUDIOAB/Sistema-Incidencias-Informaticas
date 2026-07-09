@@ -6,6 +6,6 @@ import modelo.Area;
 public interface CrudArea {
     boolean registrar(Area area);
     boolean actualizar(Area area);
-    List<Area> listar();
+    List<Area> listar ();
 
 }
